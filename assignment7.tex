@@ -1,0 +1,57 @@
+\documentclass[fleqn]{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage[margin=3cm]{geometry}
+\usepackage{multicol}
+\usepackage{amsthm}
+\usepackage{setspace}
+\usepackage{graphicx}
+\graphicspath{{./images/}}
+\begin{document}
+\onehalfspacing
+\section{Derivation of Numerical Derivative Methods}
+We can start with the following taylor series expansions around some point $h$:
+\begin{itemize}
+\item $f(x+h) = f(x)+f'(x)h+\frac{f''(x)}{2}h^2...$
+\item $f(x-h) = f(x)-f'(x)h+\frac{f''(x)}{2}h^2..$
+\end{itemize}
+\noindent As we only want the first derivative, we can simply use
+\begin{itemize}
+\item $f(x+h) = f(x)+f'(x)h$
+\item $f(x-h) = f(x)-f'(x)h$
+\end{itemize}
+Solving for $f'(x)$ in each of these, we get
+\begin{itemize}
+\item $f'(x)=\frac{f(x+h)-f(x)}{h}$ 
+\item $f'(x)=\frac{f(x)-f(x-h)}{h}$
+\end{itemize}
+\noindent In order to do a central difference, We can then add these to each other, giving
+\begin{align*}
+&2f'(x) = \frac{f(x)-f(x-h)}{h} + \frac{f(x+h)-f(x)}{h} \\
+&f'(x)=\frac{f(x+h)-f(x-h)}{2h}
+\end{align*}
+\noindent In order to find a method to solve for the second order derivative, we can add together the two expansions going up to the second derivative, giving
+\begin{align*}
+&f(x+h)+f(x-h)=f(x)+f'(x)h+\frac{f''(x)}{2}h^2+f(x)-f'(x)h+\frac{f''(x)}{2}h^2 \\
+&f''(x)=\frac{f(x+h)-2f(x)+f(x-h)}{h^2}
+\end{align*} 
+\pagebreak
+\section{Harmonic Oscillator Plots}
+\subsection{No Damping}
+It can be seen that with no damping, the two differential equations slowly increase each other's value, creating a result that is impossible in actual physics. This is likely due to the approximation method used. \\
+\includegraphics[scale=0.6]{harmonicA.png}
+\subsection{Critical Damping}
+It can be seen that when critically, damped, the potential has a brief negative spike before settling at zero, and the position simply rapidly plummets to zero and stays there. \\
+\includegraphics[scale=0.6]{harmonicB.png}
+\pagebreak
+\subsection{Underdamping}
+It can be seen that the underdamped oscillator is able to make a couple of small oscillations before settling to zero, but it is quickly slowed to rest by the damping force. \\
+\includegraphics[scale=0.6]{harmonicC.png}
+\subsection{Overdamping}
+It can be seen that the overdamped oscillator behaves very similarly to the critically damped oscillator. However, its potential energy has a smaller negative spike and its fall to zero takes longer than the fall for the critically damped one. \\
+\includegraphics[scale=0.6]{harmonicD.png}
+\pagebreak
+\section{Bicycle}
+The behavior seen in this plot makes sense, as $\frac{dv}{dt}$ scales with respect to $\frac{1}{v}$, meaning that the increase in velocity will become smaller as the biker moves faster. This results in the curve of this graph, which is roughly equivalent to $-\frac{1}{x}$. \\
+\includegraphics[scale=0.6]{bicycle.png}
+\end{document}
